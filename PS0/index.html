@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pac-Man (Web)</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: #0b0f19;
+        color: #e6e9f2;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 18px 14px 28px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0;
+        letter-spacing: 0.2px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border: 1px solid #2a3352;
+        border-radius: 999px;
+        background: rgba(90, 102, 255, 0.08);
+        color: #b8c0ff;
+        font-size: 12px;
+      }
+      .pill button {
+        appearance: none;
+        border: 1px solid #2a3352;
+        background: rgba(90, 102, 255, 0.14);
+        color: #e6e9f2;
+        padding: 7px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .pill button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 12px;
+        align-items: start;
+      }
+      @media (max-width: 980px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+      .panel {
+        border: 1px solid #1f2740;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 14px;
+        padding: 12px;
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        display: block;
+        border-radius: 14px;
+        border: 1px solid #1f2740;
+        background: #050814;
+      }
+      .muted {
+        color: #b8bfd6;
+      }
+      kbd {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 12px;
+        padding: 2px 6px;
+        border: 1px solid #2a3352;
+        border-bottom-width: 2px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      ul {
+        margin: 10px 0 0;
+        padding-left: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Pac-Man (Play in Chrome)</h1>
+        <div class="pill">
+          <span id="status" class="muted">Click Start to enable audio</span>
+          <button id="startBtn">Start</button>
+        </div>
+      </header>
+
+      <div class="row">
+        <div class="panel">
+          <canvas id="game" width="1200" height="800"></canvas>
+        </div>
+
+        <div class="panel">
+          <div><strong>Controls</strong></div>
+          <ul>
+            <li>Move: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows</li>
+            <li>Restart: <kbd>R</kbd></li>
+          </ul>
+          <div style="height: 10px"></div>
+          <div><strong>Goal</strong></div>
+          <ul>
+            <li>Eat all coins to win</li>
+            <li>Avoid the chaser (touching it resets)</li>
+          </ul>
+          <div style="height: 10px"></div>
+          <div class="muted">
+            If images/audio don’t load when opening as a file, host this folder (GitHub Pages/Netlify) and open via HTTPS.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
